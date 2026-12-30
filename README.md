@@ -31,24 +31,9 @@ The UI is available in 9 languages: English, Japanese, Chinese (Simplified and T
 - Saved designs in the browser, share by link, undo and redo
 - Export to SVG, PNG, JPG and WebP, with a transparent background
 
-## Develop
+## Contributing and maintenance
 
-Requires Node.js 22 or later.
-
-```sh
-npm install
-npm run dev     # http://localhost:5173
-npm run build   # typecheck and build into dist/
-```
-
-`dist/` is plain static files, so you can host it anywhere. Pushing to `main` deploys it to GitHub Pages.
-
-## Documentation for maintainers
-
-- [Architecture](docs/architecture.md): code layout and data model
-- [Adding parts](docs/adding-parts.md): add a face, item, held item or effect
-- [Translations](docs/translations.md): add or change UI languages
-- [Development and release](docs/development.md): scripts, CI, deployment, dev-only tools
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
