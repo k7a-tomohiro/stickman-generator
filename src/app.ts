@@ -1137,6 +1137,12 @@ const undoBtn = h('button', { type: 'button', class: 'btn icon', title: t('Undo 
 const redoBtn = h('button', { type: 'button', class: 'btn icon', title: t('Redo (⇧⌘Z / Ctrl+Y)'), 'aria-label': t('Redo'), onclick: () => store.redo() }, h('span', { 'aria-hidden': 'true' }, '↷'), h('span', { class: 'lbl' }, t('Redo')));
 syncs.push(() => { undoBtn.disabled = !store.canUndo; redoBtn.disabled = !store.canRedo; });
 
+// License of the stickman artwork (and so of the pictures made with it). Shown in the Save tab and the footer
+const CC_URL = 'https://creativecommons.org/licenses/by/4.0/';
+const REPO_URL = 'https://github.com/k7a-tomohiro/stickman-generator';
+const CREDIT = 'Stickman Generator by k7a-tomohiro, CC BY 4.0';
+const ccLink = () => h('a', { href: CC_URL, target: '_blank', rel: 'license noopener' }, 'CC BY 4.0');
+
 // Language switch (choosing reloads the page; the current picture is saved in the browser, so it is kept)
 const langPicker = h('label', { class: 'lang-picker', title: 'Language' },
   h('span', { 'aria-hidden': 'true' }, '🌐'),
@@ -1153,7 +1159,12 @@ saveSection.append(
     h('button', { type: 'button', class: 'btn', onclick: doCopy }, t('Copy image')),
     h('button', { type: 'button', class: 'btn', onclick: doShare }, t('Copy link')),
   ),
-  h('p', { class: 'save-foot' }, t('Images you make are free to use. Your data stays in this browser.')),
+  h('p', { class: 'save-foot' },
+    t('License'), ': ', ccLink(),
+    ' — ', t('Images you make are free to use, including commercially, as long as you give credit.'),
+    h('br'), t('Credit example:'), ' ', h('code', {}, CREDIT),
+    h('br'), t('Your data stays in this browser.'),
+  ),
 );
 
 app.append(
@@ -1193,6 +1204,11 @@ app.append(
         ...TABS.map(t => t.el),
       ),
     ),
+  ),
+  h('footer', { class: 'site-foot' },
+    t('Stickman artwork'), ': ', ccLink(), ' · ',
+    t('Code'), ': ', h('a', { href: `${REPO_URL}/blob/main/LICENSE`, target: '_blank', rel: 'noopener' }, 'Apache License 2.0'), ' · ',
+    h('a', { href: REPO_URL, target: '_blank', rel: 'noopener' }, 'GitHub'),
   ),
 );
 

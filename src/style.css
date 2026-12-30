@@ -318,7 +318,13 @@ textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border
 .grid-bubbles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .grid-bubbles .chip-thumb { aspect-ratio: 5 / 4; }
 
-.save-foot { margin: 0; font-size: 12px; color: var(--sub); }
+.save-foot { margin: 0; font-size: 12px; color: var(--sub); line-height: 1.6; }
+.save-foot code { font-size: 11px; background: var(--accent-soft); padding: 1px 4px; border-radius: 4px; user-select: all; }
+.save-foot a, .site-foot a { color: inherit; }
+
+/* Footer: license notice */
+.site-foot { flex: none; padding: 4px 16px 8px; font-size: 12px; color: var(--sub); text-align: center; }
+@media (max-width: 860px) { .site-foot { padding: 4px 12px 16px; } }
 
 /* Notification */
 .toast {
