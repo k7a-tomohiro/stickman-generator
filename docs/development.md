@@ -30,6 +30,13 @@ Node.js 22 or later.
 
 One-time setup: Settings → Pages → Source → "GitHub Actions".
 
+### Google Analytics (optional)
+
+The app loads GA4 only in a production build, and only when `VITE_GA_MEASUREMENT_ID` is set (for example `G-XXXXXXXXXX`). The dev server never loads it.
+
+- GitHub Pages: set `VITE_GA_MEASUREMENT_ID` in `.github/workflows/release.yml`.
+- Local build: put `VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX` in `.env.local` (ignored by git), or set it on the command line.
+
 The build uses `base: './'` (see `vite.config.ts`), so `dist/` also works when hosted in a sub-directory.
 
 ## Updating GitHub Actions
