@@ -6,6 +6,14 @@ Make a stickman picture in your browser and save it as an image.
 
 Choose a pose, a face, hats, hair, held items, effects, text and speech bubbles, then export as **SVG, PNG, JPG or WebP**. Everything runs in the browser. Nothing is uploaded, and no account is needed.
 
+---
+
+**<https://k7a-tomohiro.github.io/stickman-generator/>**
+
+![screenshot.png](./docs/screenshot.png)
+
+---
+
 ## Who is it for?
 
 - **Bloggers and writers** who need a simple figure for a diagram, a dialogue or an explanation.
